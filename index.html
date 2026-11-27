@@ -80,8 +80,6 @@
   .desc { margin: 0; }
   .en { margin: 4px 0 0; font-size: 13px; color: var(--soft); line-height: 1.55; }
   .foot { display: flex; align-items: center; margin-top: 14px; font: 12px var(--mono); color: var(--soft); }
-  .foot .stars { margin-left: auto; color: var(--ink); }
-  .foot .stars i { font-style: normal; color: var(--coral); }
 
   /* her voice */
   .voice .paper { padding-top: 54px; }
@@ -161,42 +159,42 @@
 
   <section class="shelf" id="repos">
   <div class="mark" data-m="8">− 8 m <em>浅水</em></div>
-  <a class="obj voice" data-repo="hervoice" href="https://github.com/fishisfish0614/hervoice"><div class="paper">
+  <a class="obj voice" href="https://github.com/fishisfish0614/hervoice"><div class="paper">
     <svg class="wave" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" id="wave"></svg>
     <div class="name">her voice</div>
     <p class="desc">把语气变成 AI 能读懂的东西——不只听你说了什么，也听你怎么说。</p>
     <p class="en">Turn tone of voice into something your AI can read.</p>
-    <div class="foot">Python · speech<span class="stars"><i>★</i> <b class="n">126</b></span></div>
+    <div class="foot">Python · speech</div>
   </div></a>
 
   <div class="mark" data-m="21">− 21 m <em>心跳声</em></div>
-  <a class="obj murmur" data-repo="Murmur" href="https://github.com/fishisfish0614/Murmur"><div class="paper">
+  <a class="obj murmur" href="https://github.com/fishisfish0614/Murmur"><div class="paper">
     <svg class="ecg" viewBox="0 0 104 28" aria-hidden="true"><path d="M0 17 H28 L34 17 L39 5 L45 26 L50 11 L54 17 H104" fill="none" stroke="#e2614e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
     <div class="name">Murmur</div>
     <p class="desc">给 AI 伴侣一段连续的内心。情绪引擎是通用的，性格是你的。</p>
     <p class="en">An emotion engine for AI companions. The engine is universal; the personality is yours.</p>
-    <div class="foot">Python · engine<span class="stars"><i>★</i> <b class="n">50</b></span></div>
+    <div class="foot">Python · engine</div>
   </div></a>
 
   <div class="mark" data-m="37">− 37 m <em>漂下来的信</em></div>
-  <a class="obj letter" data-repo="lubdub" href="https://github.com/fishisfish0614/lubdub"><div class="paper">
+  <a class="obj letter" href="https://github.com/fishisfish0614/lubdub"><div class="paper">
     <svg class="flap" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L150 42 L300 0" fill="#ece3d1" stroke="#1d2a3326" stroke-width="1.5"/></svg>
     <div class="seal">l</div>
     <div class="name">lubdub</div>
     <p class="desc">写给你家 AI 的定时显影信。lub：写下、上锁；dub：到点显影，TA 终于听见。</p>
     <p class="en">Time-locked letters to your AI companion.</p>
-    <div class="foot">Swift · iOS<span class="stars"><i>★</i> <b class="n">23</b></span></div>
+    <div class="foot">Swift · iOS</div>
   </div></a>
 
   <div class="mark light" data-m="52">− 52 m <em>沉船里捞到的票</em></div>
-  <a class="obj pass" data-repo="stopover" href="https://github.com/fishisfish0614/stopover"><div class="paper">
+  <a class="obj pass" href="https://github.com/fishisfish0614/stopover"><div class="paper">
     <div class="main">
       <div class="label">BOARDING PASS</div>
       <div class="name">stopover<small>经停</small></div>
       <div class="route">HOME <span></span> ✈ <span></span> ANYWHERE</div>
       <p class="desc">两个人的旅行地球。每一次经停是一张登机牌，想去的地方点一颗星。</p>
       <p class="en">A travel globe for two — every stopover a boarding pass, every wish a star.</p>
-      <div class="foot">Swift · web<span class="stars"><i>★</i> <b class="n">18</b></span></div>
+      <div class="foot">Swift · web</div>
     </div>
     <div class="stub">SEAT<b>2A</b>GATE<b>★</b>FOR<b>2</b></div>
   </div></a>
@@ -304,13 +302,6 @@
     }
   })();
 
-  // 星数实时取，失败就留写死的数
-  document.querySelectorAll('[data-repo]').forEach(function (el) {
-    fetch('https://api.github.com/repos/fishisfish0614/' + el.dataset.repo)
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d && typeof d.stargazers_count === 'number') el.querySelector('.n').textContent = d.stargazers_count; })
-      .catch(function () {});
-  });
 </script>
 </body>
 </html>
