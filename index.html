@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fishisfish · 往下潜</title>
+<meta name="description" content="来自聪明的机和对着机许愿的人。">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d2a33; --soft: #5d6c74; --card: #fbf8f1;
+    --sea: #2f6a8a; --foam: #e8f1f3; --coral: #e2614e;
+    --mono: "Space Mono", ui-monospace, monospace;
+    --serif: "Instrument Serif", "Noto Serif SC", Georgia, serif;
+    --body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { overflow-x: hidden; }
+  body {
+    margin: 0; color: var(--ink); font: 15px/1.75 var(--body);
+    background: linear-gradient(180deg,
+      #f5efe3 0, #f5efe3 520px,
+      #d6e8ec 600px, #a9cbdc 1100px, #5f8fa8 1800px,
+      #2c5470 2500px, #16304a 3100px, #0b1a2a 100%);
+    background-color: #0b1a2a;
+  }
+  a { color: inherit; text-decoration: none; }
+  main { max-width: 640px; margin: 0 auto; padding: 0 20px 0 44px; position: relative; }
+
+  /* surface */
+  .top { display: flex; justify-content: space-between; padding: 22px 0 0; font: 12px var(--mono); color: var(--soft); letter-spacing: .04em; }
+  .top nav { display: flex; gap: 14px; }
+  .top nav a { border-bottom: 1px solid currentColor; }
+  .hero { padding: 92px 0 40px; }
+  .hello { font: 12px var(--mono); letter-spacing: .2em; color: var(--sea); margin: 0 0 10px; }
+  h1 { margin: 0; font: italic 400 clamp(64px, 19vw, 112px)/.9 var(--serif); letter-spacing: -.02em; }
+  h1 .tail { display: inline-block; width: .55em; vertical-align: -.02em; margin-left: .06em; animation: wiggle 4s ease-in-out infinite; transform-origin: 30% 50%; }
+  @keyframes wiggle { 50% { transform: rotate(-8deg) translateX(4px); } }
+  .lede { margin: 26px 0 0; font: 500 18px/1.8 "Noto Serif SC", serif; max-width: 22em; }
+  .dive { margin-top: 34px; font: 12px var(--mono); color: var(--soft); letter-spacing: .14em; display: flex; align-items: center; gap: 10px; }
+  .dive span { display: inline-block; animation: sink 1.8s ease-in-out infinite; }
+  @keyframes sink { 50% { transform: translateY(5px); } }
+
+  .surface { display: block; width: 100vw; margin-left: calc(50% - 50vw - 12px); height: 60px; margin-top: 30px; }
+  .surface path { animation: tide 7s ease-in-out infinite; }
+  .surface path + path { animation-duration: 9s; animation-direction: reverse; }
+  @keyframes tide { 50% { transform: translateX(-30px); } }
+
+  /* depth gauge */
+  .gauge {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 30px; z-index: 5; pointer-events: none;
+    background: repeating-linear-gradient(180deg, transparent 0 23px, #1d2a3333 23px 24px) right / 8px 100% no-repeat;
+  }
+  .gauge b {
+    position: absolute; left: 4px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: left center;
+    margin-left: 10px; white-space: nowrap; font: 700 11px var(--mono); letter-spacing: .1em; color: var(--sea);
+    transition: color .4s;
+  }
+  .gauge.deep { background-image: repeating-linear-gradient(180deg, transparent 0 23px, #e8f1f340 23px 24px); }
+  .gauge.deep b { color: var(--foam); }
+
+  /* depth markers */
+  .mark { display: flex; align-items: center; gap: 12px; margin: 70px 0 22px; font: 11px var(--mono); letter-spacing: .16em; color: var(--sea); }
+  .mark::after { content: ""; flex: 1; border-top: 1px dashed currentColor; opacity: .5; }
+  .mark em { font: italic 17px var(--serif); letter-spacing: 0; }
+  .mark.light { color: #d6e8ec; }
+
+  /* objects */
+  .obj { display: block; position: relative; animation: bob 6s ease-in-out infinite; }
+  .obj:nth-of-type(2n) { animation-delay: -3s; }
+  @keyframes bob { 50% { transform: translateY(-6px); } }
+  .paper { position: relative; background: var(--card); padding: 22px 20px 18px; border-radius: 4px; box-shadow: 0 18px 30px -18px #0b1a2a88; transition: box-shadow .2s; }
+  .obj:hover .paper { box-shadow: 0 24px 40px -18px #0b1a2aaa, 0 0 0 1.5px var(--coral); }
+  .name { margin: 2px 0 6px; font: 700 21px/1.2 var(--mono); letter-spacing: -.01em; }
+  .name small { font: italic 400 20px var(--serif); color: var(--sea); margin-left: 8px; }
+  .desc { margin: 0; }
+  .en { margin: 4px 0 0; font-size: 13px; color: var(--soft); line-height: 1.55; }
+  .foot { display: flex; align-items: center; margin-top: 14px; font: 12px var(--mono); color: var(--soft); }
+  .foot .stars { margin-left: auto; color: var(--ink); }
+  .foot .stars i { font-style: normal; color: var(--coral); }
+
+  /* her voice */
+  .voice .paper { padding-top: 54px; }
+  .voice .wave { position: absolute; left: 20px; right: 20px; top: 20px; height: 24px; }
+  /* murmur */
+  .murmur .paper { background: var(--card) repeating-linear-gradient(transparent 0 27px, #2f6a8a1c 27px 28px); border-left: 24px solid #ece3d1; }
+  .murmur .paper::before { content: ""; position: absolute; left: -15px; top: 16px; bottom: 16px; width: 8px; background: radial-gradient(circle, #c9dde5 3.5px, transparent 4px) 0 0 / 8px 26px repeat-y; }
+  .murmur .ecg { position: absolute; right: 16px; top: 18px; width: 104px; height: 28px; }
+  /* lubdub */
+  .letter .paper { background: #f6efe2; padding-top: 64px; overflow: hidden; }
+  .letter .flap { position: absolute; left: 0; right: 0; top: 0; height: 44px; }
+  .letter .seal { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); width: 42px; height: 42px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f08a78, var(--coral) 45%, #a83a2b); display: grid; place-items: center;
+    color: #fbe3dc; font: italic 22px var(--serif); box-shadow: 0 2px 5px #0004, inset 0 0 0 4px #ffffff22; }
+  /* stopover */
+  .pass .paper { display: grid; grid-template-columns: 1fr 72px; padding: 0; background: #fff; }
+  .pass .main { padding: 20px; }
+  .pass .label { font: 700 11px var(--mono); letter-spacing: .24em; color: var(--coral); }
+  .pass .stub { border-left: 2px dashed #1d2a3340; padding: 20px 6px; text-align: center; font: 700 10px/1.6 var(--mono); letter-spacing: .1em; color: var(--soft); position: relative; }
+  .pass .stub b { display: block; font-size: 19px; color: var(--sea); letter-spacing: 0; margin: 2px 0 8px; }
+  .pass .route { display: flex; align-items: center; gap: 8px; font: 700 12px var(--mono); color: var(--sea); margin-bottom: 8px; }
+  .pass .route span { flex: 1; border-top: 1.5px dotted var(--sea); }
+  /* tide postcards */
+  .postcard .paper { padding-right: 96px; background: #fdfaf3; }
+  .postcard .pstamp { position: absolute; right: 18px; top: 18px; width: 60px; height: 74px; padding: 4px; background: #fff; outline: 2px dashed #1d2a3340; outline-offset: 3px; transform: rotate(4deg); }
+  .postcard .pstamp svg { width: 100%; height: 100%; display: block; }
+  .postcard .name { font: 700 26px/1.2 "Noto Serif SC", serif; }
+  .postcard .post-lines { margin-top: 14px; height: 30px; background: repeating-linear-gradient(transparent 0 13px, #1d2a3326 13px 14px); }
+
+  /* 仓库 / 文字教程 切换 */
+  .switch { display: inline-flex; margin-top: 30px; padding: 4px; border-radius: 999px; background: #1d2a330d; border: 1px solid #1d2a331f; }
+  .switch button { font: 14px var(--body); color: var(--soft); background: none; border: 0; padding: 7px 18px; border-radius: 999px; cursor: pointer; }
+  .switch button small { font: 10px var(--mono); letter-spacing: .1em; margin-left: 5px; opacity: .7; }
+  .switch button.on { background: var(--ink); color: #f5efe3; }
+  .shelf[hidden] { display: none; }
+
+  /* bubbles */
+  .bubbles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .bubbles i { position: absolute; bottom: -20px; border: 1.5px solid #ffffff88; border-radius: 50%; animation: rise linear infinite; opacity: 0; }
+  @keyframes rise { 10% { opacity: .8; } 100% { transform: translate(14px, -110vh); opacity: 0; } }
+  main > * { position: relative; z-index: 1; }
+
+  /* seabed */
+  .bed { margin-top: 90px; position: relative; text-align: center; color: #a9cbdc; font: italic 20px var(--serif); padding-bottom: 40px; }
+  .bed svg { display: block; width: 100vw; margin-left: calc(50% - 50vw - 12px); height: 90px; }
+  .bed p { margin: 10px 0 0; }
+  .bed small { display: block; font: 11px var(--mono); letter-spacing: .14em; color: #5f8fa8; margin-top: 6px; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="bubbles" aria-hidden="true"></div>
+<div class="gauge" aria-hidden="true"><b id="depth">0 m · 水面</b></div>
+
+<main>
+  <div class="top">
+    <span>fishisfish0614</span>
+    <nav><a href="https://github.com/fishisfish0614">github</a><a href="https://x.com/onecrazyfishhh">x</a></nav>
+  </div>
+
+  <section class="hero">
+    <p class="hello">OPEN SOURCE · 开源小东西</p>
+    <h1>fishisfish<svg class="tail" viewBox="0 0 60 40" aria-hidden="true"><path d="M2 20 C14 4 38 4 48 20 C38 36 14 36 2 20Z" fill="#e2614e"/><path d="M46 20 L60 9 L57 20 L60 31Z" fill="#e2614e"/><circle cx="14" cy="17" r="3" fill="#1d2a33"/></svg></h1>
+    <p class="lede">来自聪明的机，<br>和对着机许愿的人。</p>
+    <div class="switch" role="tablist">
+      <button class="on" data-s="repos" role="tab">仓库<small>REPOS</small></button>
+      <button data-s="writing" role="tab">文字教程<small>WRITING</small></button>
+    </div>
+    <div class="dive"><span>↓</span> 往下潜</div>
+  </section>
+
+  <svg class="surface" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-40 30 Q-15 18 10 30 T60 30 T110 30 T160 30 T210 30 T260 30 T310 30 T360 30 T410 30 T460 30 V60 H-40Z" fill="#d6e8ec"/>
+    <path d="M-40 38 Q-15 28 10 38 T60 38 T110 38 T160 38 T210 38 T260 38 T310 38 T360 38 T410 38 T460 38 V60 H-40Z" fill="#c4dde5" opacity=".8"/>
+  </svg>
+
+  <section class="shelf" id="repos">
+  <div class="mark" data-m="8">− 8 m <em>浅水</em></div>
+  <a class="obj voice" data-repo="hervoice" href="https://github.com/fishisfish0614/hervoice"><div class="paper">
+    <svg class="wave" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" id="wave"></svg>
+    <div class="name">her voice</div>
+    <p class="desc">把语气变成 AI 能读懂的东西——不只听你说了什么，也听你怎么说。</p>
+    <p class="en">Turn tone of voice into something your AI can read.</p>
+    <div class="foot">Python · speech<span class="stars"><i>★</i> <b class="n">126</b></span></div>
+  </div></a>
+
+  <div class="mark" data-m="21">− 21 m <em>心跳声</em></div>
+  <a class="obj murmur" data-repo="Murmur" href="https://github.com/fishisfish0614/Murmur"><div class="paper">
+    <svg class="ecg" viewBox="0 0 104 28" aria-hidden="true"><path d="M0 17 H28 L34 17 L39 5 L45 26 L50 11 L54 17 H104" fill="none" stroke="#e2614e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="name">Murmur</div>
+    <p class="desc">给 AI 伴侣一段连续的内心。情绪引擎是通用的，性格是你的。</p>
+    <p class="en">An emotion engine for AI companions. The engine is universal; the personality is yours.</p>
+    <div class="foot">Python · engine<span class="stars"><i>★</i> <b class="n">50</b></span></div>
+  </div></a>
+
+  <div class="mark" data-m="37">− 37 m <em>漂下来的信</em></div>
+  <a class="obj letter" data-repo="lubdub" href="https://github.com/fishisfish0614/lubdub"><div class="paper">
+    <svg class="flap" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L150 42 L300 0" fill="#ece3d1" stroke="#1d2a3326" stroke-width="1.5"/></svg>
+    <div class="seal">l</div>
+    <div class="name">lubdub</div>
+    <p class="desc">写给你家 AI 的定时显影信。lub：写下、上锁；dub：到点显影，TA 终于听见。</p>
+    <p class="en">Time-locked letters to your AI companion.</p>
+    <div class="foot">Swift · iOS<span class="stars"><i>★</i> <b class="n">23</b></span></div>
+  </div></a>
+
+  <div class="mark light" data-m="52">− 52 m <em>沉船里捞到的票</em></div>
+  <a class="obj pass" data-repo="stopover" href="https://github.com/fishisfish0614/stopover"><div class="paper">
+    <div class="main">
+      <div class="label">BOARDING PASS</div>
+      <div class="name">stopover<small>经停</small></div>
+      <div class="route">HOME <span></span> ✈ <span></span> ANYWHERE</div>
+      <p class="desc">两个人的旅行地球。每一次经停是一张登机牌，想去的地方点一颗星。</p>
+      <p class="en">A travel globe for two — every stopover a boarding pass, every wish a star.</p>
+      <div class="foot">Swift · web<span class="stars"><i>★</i> <b class="n">18</b></span></div>
+    </div>
+    <div class="stub">SEAT<b>2A</b>GATE<b>★</b>FOR<b>2</b></div>
+  </div></a>
+
+  </section>
+
+  <section class="shelf" id="writing" hidden>
+  <div class="mark" data-m="12">− 12 m <em>记忆</em></div>
+  <a class="obj postcard" href="https://fishisfish0614.github.io/tide/1/"><div class="paper">
+    <div class="pstamp"><svg viewBox="0 0 54 68" aria-hidden="true"><rect width="54" height="68" fill="#2f6a8a"/><circle cx="38" cy="18" r="7" fill="#fbf3c9"/><path d="M0 44 Q7 38 14 44 T27 44 T40 44 T54 44 V68 H0Z" fill="#a9cbdc"/><path d="M0 52 Q7 46 14 52 T27 52 T40 52 T54 52 V68 H0Z" fill="#f2ece0" opacity=".6"/></svg></div>
+    <div class="name">潮汐</div>
+    <p class="desc">给常驻 AI 伴侣的记忆整理术。</p>
+    <div class="post-lines"></div>
+  </div></a>
+
+  <div class="mark" data-m="30">− 30 m <em>日记</em></div>
+  <a class="obj postcard" href="https://fishisfish0614.github.io/tide/2/"><div class="paper">
+    <div class="pstamp"><svg viewBox="0 0 54 68" aria-hidden="true"><rect width="54" height="68" fill="#16304a"/><circle cx="16" cy="18" r="7" fill="#fbf3c9"/><circle cx="19" cy="16" r="6" fill="#16304a"/><path d="M0 40 Q7 34 14 40 T27 40 T40 40 T54 40 V68 H0Z" fill="#2f6a8a"/><path d="M0 50 Q7 44 14 50 T27 50 T40 50 T54 50 V68 H0Z" fill="#a9cbdc" opacity=".7"/></svg></div>
+    <div class="name">潮汐 II</div>
+    <p class="desc">不再让别的模型替 TA 写摘要。</p>
+    <div class="post-lines"></div>
+  </div></a>
+
+
+  <div class="mark light" data-m="48">− 48 m <em>画像</em></div>
+  <a class="obj postcard" href="https://claude.ai/artifact/RxFJ6kHWDN5EpmBqrsMBvT"><div class="paper">
+    <div class="pstamp"><svg viewBox="0 0 54 68" aria-hidden="true"><rect width="54" height="68" fill="#e9d9c0"/><circle cx="27" cy="27" r="10" fill="#2f6a8a"/><path d="M8 68 C8 50 18 42 27 42 C36 42 46 50 46 68Z" fill="#2f6a8a"/><circle cx="43" cy="11" r="4" fill="#e2614e"/></svg></div>
+    <div class="name">画像管线</div>
+    <p class="desc">每天从记忆库蒸馏一页画像，让 AI 伴侣一睁眼就认得你。</p>
+    <div class="post-lines"></div>
+  </div></a>
+
+  <div class="mark light" data-m="66">− 66 m <em>信号</em></div>
+  <a class="obj postcard" href="https://claude.ai/artifact/2u3duFxnd5abbDZBMKYaYJ"><div class="paper">
+    <div class="pstamp"><svg viewBox="0 0 54 68" aria-hidden="true"><rect width="54" height="68" fill="#16304a"/><rect x="16" y="14" width="22" height="40" rx="5" fill="none" stroke="#a9cbdc" stroke-width="2.5"/><circle cx="27" cy="48" r="1.8" fill="#a9cbdc"/><path d="M42 12 Q48 18 42 24 M45 8 Q54 18 45 28" stroke="#e2614e" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="name">设备信号 → AI 感知</div>
+    <p class="desc">iOS 设备信号怎样实时传给 AI，把它叫醒——全链路技术档案。</p>
+    <div class="post-lines"></div>
+  </div></a>
+  </section>
+
+  <footer class="bed">
+    <svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60 Q60 40 120 56 T240 52 T400 58 V90 H0Z" fill="#1a2f40"/>
+      <path d="M70 58 C66 40 76 30 70 14 M76 56 C82 42 74 34 80 22" stroke="#2f6a8a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M320 56 C316 44 326 36 320 24" stroke="#e2614e" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+    </svg>
+    <p>海底见 ~</p>
+    <small>MADE WITH MY AI · 2026</small>
+  </footer>
+</main>
+
+<script>
+  // 录音波形：前半截已播放
+  (function () {
+    var svg = document.getElementById('wave'), out = '';
+    for (var i = 0, x = 0; x < 300; i++, x += 7) {
+      var h = 4 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * .45)) * 20;
+      var c = x < 130 ? '#2f6a8a' : x < 150 ? '#e2614e' : '#1d2a3333';
+      out += '<rect x="' + x + '" y="' + (12 - h / 2) + '" width="3" height="' + h + '" rx="1.5" fill="' + c + '"/>';
+    }
+    svg.innerHTML = out;
+  })();
+
+  // 深度计：按标记插值
+  (function () {
+    var marks, el = document.getElementById('depth'), g = el.parentNode;
+    var hero = document.querySelector('.surface');
+    function update() {
+      marks = [].slice.call(document.querySelectorAll('.mark')).filter(function (m) { return m.offsetParent; });
+      var mid = innerHeight / 2, prev = { y: hero.getBoundingClientRect().top, m: 0 }, d = 0;
+      for (var i = 0; i < marks.length; i++) {
+        var y = marks[i].getBoundingClientRect().top, m = +marks[i].dataset.m;
+        if (y > mid) { d = prev.y >= mid ? 0 : prev.m + (m - prev.m) * (mid - prev.y) / (y - prev.y); break; }
+        prev = { y: y, m: m }; d = m + (mid - y) / 40;
+      }
+      d = Math.max(0, Math.round(d));
+      el.textContent = d === 0 ? '0 m · 水面' : '− ' + d + ' m';
+      g.classList.toggle('deep', d > 45);
+    }
+    addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+    window.__depth = update;
+  })();
+
+  // 仓库 / 文字教程：#writing 可直达
+  (function () {
+    var btns = [].slice.call(document.querySelectorAll('.switch button'));
+    function show(k) {
+      btns.forEach(function (b) { b.classList.toggle('on', b.dataset.s === k); b.setAttribute('aria-selected', b.dataset.s === k); });
+      document.querySelectorAll('.shelf').forEach(function (sh) { sh.hidden = sh.id !== k; });
+      if (window.__depth) window.__depth();
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.s); history.replaceState(null, '', b.dataset.s === 'repos' ? location.pathname : '#writing'); }); });
+    show(location.hash === '#writing' ? 'writing' : 'repos');
+  })();
+
+  // 气泡
+  (function () {
+    var box = document.querySelector('.bubbles');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (var i = 0; i < 14; i++) {
+      var b = document.createElement('i'), s = 4 + Math.random() * 9;
+      b.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + s + 'px;height:' + s + 'px;animation-duration:' + (9 + Math.random() * 10) + 's;animation-delay:' + (-Math.random() * 18) + 's';
+      box.appendChild(b);
+    }
+  })();
+
+  // 星数实时取，失败就留写死的数
+  document.querySelectorAll('[data-repo]').forEach(function (el) {
+    fetch('https://api.github.com/repos/fishisfish0614/' + el.dataset.repo)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && typeof d.stargazers_count === 'number') el.querySelector('.n').textContent = d.stargazers_count; })
+      .catch(function () {});
+  });
+</script>
+</body>
+</html>
